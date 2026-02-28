@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: black;
+}
+
+/* Barra azul 3D */
+.titlebar {
+  height: 50px;
+  background: #1ea7e1;
+  border: 3px solid #0a0a0a;
+  box-shadow: inset 0 4px 0 rgba(255,255,255,0.4),
+              inset 0 -4px 0 rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 10px;
+  -webkit-app-region: drag;
+}
+
+.button {
+  width: 55px;
+  height: 35px;
+  margin-left: 10px;
+  background: #5a5a5a;
+  border: 2px solid #2a2a2a;
+  box-shadow: inset 0 3px 0 rgba(255,255,255,0.3),
+              inset 0 -3px 0 rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.button:active {
+  transform: translateY(2px);
+}
+
+.close:hover {
+  background: #e81123;
+}
+
+/* Área do Roblox */
+.web-area {
+  height: calc(100vh - 50px);
+}
+
+webview {
+  width: 100%;
+  height: 100%;
+}
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <div class="button" onclick="window.api.minimize()">—</div>
+  <div class="button" onclick="window.api.maximize()">▢</div>
+  <div class="button close" onclick="window.api.close()">✕</div>
+</div>
+
+<div class="web-area">
+  <webview src="https://www.roblox.com" allowpopups></webview>
+</div>
+
+</body>
+</html>
